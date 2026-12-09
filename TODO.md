@@ -27,7 +27,7 @@ Purpose: Portfolio project.
 - [x] Enlarge all five organization logos on the Experience page.
 - [x] Streamline the full-site redesign across all eleven public pages, removing redundant sections and visual bloat while preserving the SOM-inspired monochrome and architectural navy aesthetic.
 - [ ] Add a link to the Field Note website on `index.html` once the final URL is ready.
-- [ ] Obtain Jorge’s design approval before merging to `main`.
+- [x] Obtain Jorge’s design approval before merging to `main` (approved 2026-12-09; `hallmark-work` pushed to `main`).
 
 ## Hallmark redesign (`hallmark-work`)
 
@@ -35,7 +35,13 @@ Purpose: Portfolio project.
 - [x] Review layout at five screen sizes and fix the empty space and alignment problems (12 findings; review board published as a private claude.ai artifact).
 - [x] Remove the homepage contact section and footer, plus the Resume and Houston rows from the Contact page’s direct links.
 - [x] Lead the homepage with Field Note and consolidate all three featured projects into one preview slider that keeps rotating after manual navigation.
-- [ ] Finish reviewing `hallmark-work` in a browser before merging to `main`.
+- [x] Show photographs and organization logos in natural color instead of black and white.
+- [x] Change the homepage automations figure from 85 to "100+ field & CAD scripts".
+- [x] Add a Manifesto page and navigation link, placed right after Field Note (navigation now collapses at 832px so the seventh link fits).
+- [x] Give Field Note its own page (`fieldnote.html`) and point the navigation link to it.
+- [ ] Confirm the product name spelling: the portfolio uses “Field Note”, the product repository uses “Fieldnote”.
+- [ ] Write the manifesto and replace the “Coming soon.” placeholder in `manifesto.html`.
+- [x] Finish reviewing `hallmark-work` in a browser before merging to `main`.
 - [ ] Replace the 600 to 650px Clifty Creek and CP2 photos with larger originals (2000px or wider) for the project previews and case studies.
 - [ ] Add an actual site photograph from CP2 to replace the representative Georgia Power image.
 

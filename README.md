@@ -46,15 +46,17 @@ Experience uses the ENTACT, Lockwood, Andrews & Newnam, BioNatal, St. Vincent de
 ## Site Pages
 
 - `index.html` — Field Note, rotating previews for the three featured projects, and the automation catalog entry point.
+- `fieldnote.html` — Field Note product page. The dark banner matches the portfolio; everything below it uses Field Note’s own look (`.fn-theme` in `editorial.css`): a short description, feature chips, status, and a phone running the app. `fieldnote.js` plays four sample questions on a loop (roof membrane, parapet flashing, the roof-warranty conflict, and OSHA fall protection): it types the question, shows the search, answers, taps the source, and highlights the quoted words. It pauses while the phone is off screen, under the pointer, or in a background tab; visitors who prefer reduced motion see one static conversation. The samples are copied from the product’s landing page (`~/Projects/j-j/web/landing.js`) and OSHA answer bank (`internal/osha/faq.json`).
 - `projects.html` — selected project collection.
 - `timeline.html` — career and project timeline with organization marks and linked case studies.
 - `education.html` — Rice University engineering degree and NCAA Division I Track & Field gallery.
 - `interests.html` — technical field-networking prototypes and youth Track & Field coaching.
 - `automations.html` — searchable, filterable 85-entry automation catalog with screenshot previews and lightbox viewer.
+- `manifesto.html` — Jorge’s manifesto. Holds a “Coming soon.” placeholder until the text is written; replace the paragraphs inside `<article class="manifesto">`.
 - `resume.html` — PDF download and embedded desktop viewer with mobile download fallback.
 - `contact.html` — email, GitHub, and the FormSubmit inquiry form.
 
-Navigation is repeated across each page. Update the shared navigation block consistently when adding a new page.
+Navigation is repeated across each page. Update the shared navigation block consistently when adding a new page. The navigation collapses to a Menu button at 832px (52rem); this width is set in both `editorial.css` and `editorial.js`, so change them together.
 ## Resume
 
 `resume.html` offers an icon to download and, on wider screens with a pointer, previews the current public resume at `assets/resume/Jorge-Hinojosa-Resume.pdf`. Resume-backed website content was last synchronized on July 20, 2026. Follow [`RESUME-SYNC.md`](RESUME-SYNC.md) whenever a revised resume is provided so the PDF and the related website facts stay aligned.
@@ -69,7 +71,7 @@ The `hallmark-work` branch, cut from `redesign/minimal-professional`, restyles e
 - **Stylesheets:** `editorial.css` (page styles, starting with the Hallmark stamp) imports `tokens.css` (colours, type, spacing) and `base.css` (shared base rules). Change colours and fonts in `tokens.css` only.
 - **Type:** Oswald 600 uppercase headings, Archivo body text, and Archivo Narrow for figures. Fonts are served locally from `assets/fonts/` as `.woff2`, with their licences in `OFL-*.txt`. The Noto Sans files are no longer referenced.
 - **Signature:** the title block, a ruled grid of project details styled like a construction drawing title block. It appears in the homepage project previews, the project list, and each case study.
-- **Homepage order:** Field Note hero, previews of Clifty Creek, Venture Global CP2, and TxDOT I-35, then the 85-automation panel. The previews rotate every seven seconds and continue rotating after manual navigation. The Pause button stops rotation. Visitors who prefer reduced motion start with rotation paused. The Field Note link in the navigation jumps to `index.html#field-note`.
+- **Homepage order:** Field Note hero, previews of Clifty Creek, Venture Global CP2, and TxDOT I-35, then the automations panel ("100+ field & CAD scripts"). The previews rotate every seven seconds and continue rotating after manual navigation. Rotation pauses while the pointer is over the slider or a control inside it has focus. Visitors who prefer reduced motion start with rotation paused. The Field Note link in the navigation opens `fieldnote.html`, and the homepage hero button (See how it works) links there too.
 - **Layout:** the Field Note hero sizes to its content. The product mark and project previews stack above their copy on phones, and title blocks show two cells per row.
 - **Photographs** render in black and white through CSS filters, so the original files are unchanged. The I-35 map keeps its colour.
 - **Hallmark records:** `.hallmark/` holds before and after screenshots (`compare.html`), the before record, and the build log. Screenshots and records are git-ignored.
@@ -86,7 +88,7 @@ Open http://localhost:4173/. This preview serves the checked-out branch. GitHub 
 
 ### Verification
 
-Check all eleven public pages in Chromium, Firefox, and WebKit at phone, tablet, and desktop widths. The Projects page uses stacked cards on phones, rows on tablets, and three columns on desktop. Verify mobile navigation (including Escape), local links, images, the automation search and category filters, expanded automation details, interest tabs, the student-athlete gallery, and the resume PDF. Verify required fields, submission feedback on success and failure, and the direct email link.
+Check all thirteen public pages in Chromium, Firefox, and WebKit at phone, tablet, and desktop widths. The Projects page uses stacked cards on phones, rows on tablets, and three columns on desktop. Verify mobile navigation (including Escape), local links, images, the automation search and category filters, expanded automation details, interest tabs, the student-athlete gallery, and the resume PDF. Verify required fields, submission feedback on success and failure, and the direct email link.
 
 ## Automation Catalog
 

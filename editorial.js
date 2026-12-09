@@ -1,4 +1,4 @@
-const mobileNavQuery = window.matchMedia('(max-width: 720px)');
+const mobileNavQuery = window.matchMedia('(max-width: 832px)');
 
 document.querySelectorAll('.site-nav').forEach((nav, navIndex) => {
   const shell = nav.querySelector('.nav-shell');
@@ -122,12 +122,12 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
   if (slides.length < 2) return;
 
   const controls = carousel.querySelector('.project-carousel-controls');
-  const rotation = controls.querySelector('[data-project-rotation]');
   const counter = controls.querySelector('[data-project-count]');
   const status = carousel.querySelector('[data-project-status]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let rotating = !reducedMotion.matches;
+  let held = false;
   let timer;
 
   const show = (index, announce = false) => {
@@ -142,7 +142,7 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
 
   const updateTimer = () => {
     clearInterval(timer);
-    if (rotating && !document.hidden) {
+    if (rotating && !held && !document.hidden) {
       timer = setInterval(() => {
         if (!slides[current].contains(document.activeElement)) show(current + 1);
       }, 7000);
@@ -151,9 +151,12 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
 
   const setRotation = (enabled) => {
     rotating = enabled;
-    const action = rotating ? 'Pause' : 'Play';
-    rotation.textContent = action;
-    rotation.setAttribute('aria-label', `${action} project rotation`);
+    updateTimer();
+  };
+
+  // Rotation holds while the pointer is over the slider or focus is inside it.
+  const hold = (value) => {
+    held = value;
     updateTimer();
   };
 
@@ -162,7 +165,12 @@ document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
     updateTimer();
   };
 
-  rotation.addEventListener('click', () => setRotation(!rotating));
+  carousel.addEventListener('pointerenter', () => hold(true));
+  carousel.addEventListener('pointerleave', () => hold(false));
+  carousel.addEventListener('focusin', () => hold(true));
+  carousel.addEventListener('focusout', (event) => {
+    if (!carousel.contains(event.relatedTarget)) hold(false);
+  });
   controls.querySelector('[data-project-prev]').addEventListener('click', () => step(-1));
   controls.querySelector('[data-project-next]').addEventListener('click', () => step(1));
   controls.addEventListener('keydown', (event) => {
